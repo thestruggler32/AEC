@@ -1,0 +1,14 @@
+.git
+.github
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.next
+**/node_modules
+**/.venv
+**/uvicorn.out.log
+**/uvicorn.err.log
+backend/ml/__pycache__
+backend/ml/catboost_info
+backend/ml/metrics
+frontend/.git

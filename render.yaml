@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pitchvision-backend
+    env: docker
+    rootDir: backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ALEMBIC_DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: WEATHER_PROVIDER
+        value: mock

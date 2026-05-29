@@ -1,0 +1,13 @@
+frontend/node_modules/
+frontend/.next/
+frontend/.git.frontend-backup/
+backend/.venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/uvicorn.out.log
+backend/uvicorn.err.log
+backend/ml/__pycache__/
+backend/ml/catboost_info/
+frontend/.vercel/
+nginx/certs/
+.DS_Store

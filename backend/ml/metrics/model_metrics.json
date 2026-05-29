@@ -1,0 +1,327 @@
+{
+    "batting_friendly": {
+        "best_model": "XGBoost",
+        "metrics": {
+            "RandomForest": {
+                "accuracy": 0.99,
+                "f1_score": 0.95,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        179,
+                        0
+                    ],
+                    [
+                        2,
+                        19
+                    ]
+                ]
+            },
+            "XGBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        179,
+                        0
+                    ],
+                    [
+                        0,
+                        21
+                    ]
+                ]
+            },
+            "LightGBM": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        179,
+                        0
+                    ],
+                    [
+                        0,
+                        21
+                    ]
+                ]
+            },
+            "CatBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        179,
+                        0
+                    ],
+                    [
+                        0,
+                        21
+                    ]
+                ]
+            }
+        }
+    },
+    "spin_friendly": {
+        "best_model": "RandomForest",
+        "metrics": {
+            "RandomForest": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        155,
+                        0
+                    ],
+                    [
+                        0,
+                        45
+                    ]
+                ]
+            },
+            "XGBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        155,
+                        0
+                    ],
+                    [
+                        0,
+                        45
+                    ]
+                ]
+            },
+            "LightGBM": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        155,
+                        0
+                    ],
+                    [
+                        0,
+                        45
+                    ]
+                ]
+            },
+            "CatBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        155,
+                        0
+                    ],
+                    [
+                        0,
+                        45
+                    ]
+                ]
+            }
+        }
+    },
+    "pace_friendly": {
+        "best_model": "RandomForest",
+        "metrics": {
+            "RandomForest": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        163,
+                        0
+                    ],
+                    [
+                        0,
+                        37
+                    ]
+                ]
+            },
+            "XGBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        163,
+                        0
+                    ],
+                    [
+                        0,
+                        37
+                    ]
+                ]
+            },
+            "LightGBM": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        163,
+                        0
+                    ],
+                    [
+                        0,
+                        37
+                    ]
+                ]
+            },
+            "CatBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        163,
+                        0
+                    ],
+                    [
+                        0,
+                        37
+                    ]
+                ]
+            }
+        }
+    },
+    "dew_impact": {
+        "best_model": "RandomForest",
+        "metrics": {
+            "RandomForest": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        178,
+                        0
+                    ],
+                    [
+                        0,
+                        22
+                    ]
+                ]
+            },
+            "XGBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        178,
+                        0
+                    ],
+                    [
+                        0,
+                        22
+                    ]
+                ]
+            },
+            "LightGBM": {
+                "accuracy": 0.995,
+                "f1_score": 0.9777777777777777,
+                "roc_auc": 0.997191011235955,
+                "confusion_matrix": [
+                    [
+                        177,
+                        1
+                    ],
+                    [
+                        0,
+                        22
+                    ]
+                ]
+            },
+            "CatBoost": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "roc_auc": 1.0,
+                "confusion_matrix": [
+                    [
+                        178,
+                        0
+                    ],
+                    [
+                        0,
+                        22
+                    ]
+                ]
+            }
+        }
+    },
+    "toss_advantage": {
+        "best_model": "LightGBM",
+        "metrics": {
+            "RandomForest": {
+                "accuracy": 0.665,
+                "f1_score": 0.22988505747126436,
+                "roc_auc": 0.5578923563998189,
+                "confusion_matrix": [
+                    [
+                        123,
+                        11
+                    ],
+                    [
+                        56,
+                        10
+                    ]
+                ]
+            },
+            "XGBoost": {
+                "accuracy": 0.6,
+                "f1_score": 0.23076923076923078,
+                "roc_auc": 0.5327905924920849,
+                "confusion_matrix": [
+                    [
+                        108,
+                        26
+                    ],
+                    [
+                        54,
+                        12
+                    ]
+                ]
+            },
+            "LightGBM": {
+                "accuracy": 0.605,
+                "f1_score": 0.3008849557522124,
+                "roc_auc": 0.5431931252826774,
+                "confusion_matrix": [
+                    [
+                        104,
+                        30
+                    ],
+                    [
+                        49,
+                        17
+                    ]
+                ]
+            },
+            "CatBoost": {
+                "accuracy": 0.645,
+                "f1_score": 0.20224719101123595,
+                "roc_auc": 0.5500904568068747,
+                "confusion_matrix": [
+                    [
+                        120,
+                        14
+                    ],
+                    [
+                        57,
+                        9
+                    ]
+                ]
+            }
+        }
+    }
+}
