@@ -17,3 +17,18 @@ async def get_analytics(
     service: Annotated[AnalyticsService, Depends(get_analytics_service)],
 ) -> AnalyticsResponse:
     return await service.get_summary()
+
+
+@router.get("/analytics/ml-metrics")
+async def get_ml_metrics(
+    service: Annotated[AnalyticsService, Depends(get_analytics_service)],
+):
+    return await service.get_ml_metrics()
+
+
+@router.get("/analytics/live-match")
+async def get_live_match(
+    service: Annotated[AnalyticsService, Depends(get_analytics_service)],
+    ball_index: int = 0,
+):
+    return await service.get_live_match_state(ball_index)

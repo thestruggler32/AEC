@@ -1,13 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { LayoutDashboard, BrainCircuit, Map, Users, CloudRain, Settings, LogOut, ChevronRight } from "lucide-react";
+import { LayoutDashboard, BrainCircuit, Map, Users, CloudRain, Settings, LogOut, ChevronRight, Radio } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Live Match Center", href: "/live", icon: Radio },
   { name: "Strategy Engine", href: "/prediction", icon: BrainCircuit },
   { name: "Venue Intelligence", href: "/stadium", icon: Map },
   { name: "Team Strengths", href: "/teams", icon: Users },

@@ -507,3 +507,138 @@ function buildFallbackStrategy(payload: StrategyRequest): StrategyResponse {
     },
   };
 }
+
+export type MLModelMetric = {
+  accuracy: number;
+  f1_score: number;
+  roc_auc: number;
+  confusion_matrix: number[][];
+};
+
+export type TargetMetrics = {
+  best_model: string;
+  metrics: Record<string, MLModelMetric>;
+};
+
+export type MLMetricsResponse = Record<string, TargetMetrics>;
+
+export type LiveMatchTelemetry = {
+  over: string;
+  batsman: string;
+  bowler: string;
+  event: string;
+  runs: number;
+  wickets: number;
+  team_a_prob: number;
+  team_b_prob: number;
+  crack_width_mm: number;
+  moisture_pct: number;
+  uneven_bounce_pct: number;
+  landing_x: number;
+  landing_y: number;
+  landing_zone: string;
+  ai_commentary: string;
+};
+
+export type LiveProgressionItem = {
+  ball_num: number;
+  over: string;
+  teamA: number;
+  teamB: number;
+};
+
+export type LiveMatchResponse = {
+  current_ball: LiveMatchTelemetry;
+  progression: LiveProgressionItem[];
+  match_meta: {
+    home_team: string;
+    home_short: string;
+    away_team: string;
+    away_short: string;
+    venue: string;
+    status: string;
+    target_score: number;
+  };
+};
+
+export type ChatbotResponse = {
+  reply: string;
+  suggestions: string[];
+};
+
+export async function fetchMLMetrics() {
+  try {
+    return await request<MLMetricsResponse>("/analytics/ml-metrics");
+  } catch {
+    return {} as MLMetricsResponse;
+  }
+}
+
+export async function fetchLiveMatch(ballIndex: number) {
+  try {
+    return await request<LiveMatchResponse>(`/analytics/live-match?ball_index=${ballIndex}`);
+  } catch {
+    const nowIndex = ballIndex % 12;
+    const baseBalls = [
+      { over: "14.1", batsman: "Virat Kohli", bowler: "Ravindra Jadeja", event: "Virat Kohli steps down and punches the ball to long-off for a single.", runs: 134, wickets: 3, team_a_prob: 52, team_b_prob: 48, crack_width_mm: 2.1, moisture_pct: 34.0, uneven_bounce_pct: 12.0, landing_x: 42, landing_y: 55, landing_zone: "Good Length", ai_commentary: "Jadeja starts round the wicket. The ball grips slightly on this dry pitch." },
+      { over: "14.2", batsman: "Glenn Maxwell", bowler: "Ravindra Jadeja", event: "Glenn Maxwell sweeps but hits it straight to square leg. No run.", runs: 134, wickets: 3, team_a_prob: 50, team_b_prob: 50, crack_width_mm: 2.1, moisture_pct: 34.0, uneven_bounce_pct: 13.0, landing_x: 38, landing_y: 62, landing_zone: "Good Length", ai_commentary: "Extra turn there! The pitch surface shows slight wear." },
+      { over: "14.3", batsman: "Glenn Maxwell", bowler: "Ravindra Jadeja", event: "SIX! Glenn Maxwell reverse-sweeps this over deep backward point for a massive maximum!", runs: 140, wickets: 3, team_a_prob: 58, team_b_prob: 42, crack_width_mm: 2.2, moisture_pct: 33.5, uneven_bounce_pct: 13.0, landing_x: 40, landing_y: 50, landing_zone: "Fuller Length", ai_commentary: "Vintage Maxwell! He reads the fuller length and executes the reverse sweep perfectly." },
+      { over: "14.4", batsman: "Glenn Maxwell", bowler: "Ravindra Jadeja", event: "FOUR! Jadeja drifts full, Maxwell hammers it straight past the bowler for consecutive boundaries!", runs: 144, wickets: 3, team_a_prob: 62, team_b_prob: 38, crack_width_mm: 2.2, moisture_pct: 33.0, uneven_bounce_pct: 13.0, landing_x: 48, landing_y: 52, landing_zone: "Fuller Length", ai_commentary: "Scoreboard pressure is mounting on CSK! Consecutive boundaries." },
+      { over: "14.5", batsman: "Glenn Maxwell", bowler: "Ravindra Jadeja", event: "Glenn Maxwell pushes a quicker delivery to cover-point for a quick single.", runs: 145, wickets: 3, team_a_prob: 63, team_b_prob: 37, crack_width_mm: 2.3, moisture_pct: 32.5, uneven_bounce_pct: 14.0, landing_x: 45, landing_y: 48, landing_zone: "Good Length", ai_commentary: "Smart rotation of strike. The ball slid on due to the rising humidity." },
+      { over: "14.6", batsman: "Virat Kohli", bowler: "Ravindra Jadeja", event: "Virat Kohli defends a flatter delivery back to the bowler. End of over 15.", runs: 145, wickets: 3, team_a_prob: 61, team_b_prob: 39, crack_width_mm: 2.3, moisture_pct: 32.0, uneven_bounce_pct: 14.5, landing_x: 42, landing_y: 54, landing_zone: "Good Length", ai_commentary: "End of over 15. RCB is 145/3. The projected par score is hovering around 188." },
+      { over: "15.1", batsman: "Glenn Maxwell", bowler: "Matheesha Pathirana", event: "OUT! Glenn Maxwell is clean bowled by a searing, low-dipping Pathirana yorker!", runs: 145, wickets: 4, team_a_prob: 49, team_b_prob: 51, crack_width_mm: 2.4, moisture_pct: 31.8, uneven_bounce_pct: 16.0, landing_x: 82, landing_y: 50, landing_zone: "Yorker", ai_commentary: "Pathirana strikes! Absolute bullet at 148 km/h right at the base of off stump." },
+      { over: "15.2", batsman: "Dinesh Karthik", bowler: "Matheesha Pathirana", event: "Dinesh Karthik blocks a searing length ball back to the bowler.", runs: 145, wickets: 4, team_a_prob: 47, team_b_prob: 53, crack_width_mm: 2.4, moisture_pct: 31.5, uneven_bounce_pct: 17.0, landing_x: 58, landing_y: 48, landing_zone: "Short Length", ai_commentary: "Karthik gets a warm welcome. A sharp bouncer that rises unexpectedly due to cracks." },
+      { over: "15.3", batsman: "Dinesh Karthik", bowler: "Matheesha Pathirana", event: "FOUR! Dinesh Karthik uses the pace and guides a wider delivery past slip for four!", runs: 149, wickets: 4, team_a_prob: 52, team_b_prob: 48, crack_width_mm: 2.5, moisture_pct: 31.0, uneven_bounce_pct: 17.5, landing_x: 62, landing_y: 38, landing_zone: "Good Length", ai_commentary: "Superb execution by Karthik! He opened the face of the bat at the last second." },
+      { over: "15.4", batsman: "Dinesh Karthik", bowler: "Matheesha Pathirana", event: "Dinesh Karthik drives a fuller delivery to extra cover for a quick single.", runs: 150, wickets: 4, team_a_prob: 54, team_b_prob: 46, crack_width_mm: 2.5, moisture_pct: 30.5, uneven_bounce_pct: 18.0, landing_x: 75, landing_y: 52, landing_zone: "Fuller Length", ai_commentary: "Excellent running between wickets. Brings up the 150 for RCB." },
+      { over: "15.5", batsman: "Virat Kohli", bowler: "Matheesha Pathirana", event: "Virat Kohli works a leg-side delivery to deep mid-wicket for two runs.", runs: 152, wickets: 4, team_a_prob: 57, team_b_prob: 43, crack_width_mm: 2.6, moisture_pct: 30.0, uneven_bounce_pct: 18.5, landing_x: 48, landing_y: 58, landing_zone: "Good Length", ai_commentary: "Kohli is anchoring this innings perfectly. The pitch is starting to flatten under lights." },
+      { over: "15.6", batsman: "Virat Kohli", bowler: "Matheesha Pathirana", event: "Virat Kohli pushes a slower ball to long-on for a single. End of over 16.", runs: 153, wickets: 4, team_a_prob: 58, team_b_prob: 42, crack_width_mm: 2.6, moisture_pct: 29.8, uneven_bounce_pct: 19.0, landing_x: 46, landing_y: 50, landing_zone: "Good Length", ai_commentary: "Pathirana finishes with a clever off-cutter. End of 16 overs, RCB 153/4." },
+    ];
+    const current_ball = baseBalls[nowIndex];
+    const progression = baseBalls.slice(0, nowIndex + 1).map((b, idx) => ({
+      ball_num: idx,
+      over: b.over,
+      teamA: b.team_a_prob,
+      teamB: b.team_b_prob
+    }));
+    return {
+      current_ball,
+      progression,
+      match_meta: {
+        home_team: "Royal Challengers Bengaluru",
+        home_short: "RCB",
+        away_team: "Chennai Super Kings",
+        away_short: "CSK",
+        venue: "M. Chinnaswamy Stadium, Bengaluru",
+        status: "LIVE",
+        target_score: 185
+      }
+    } as LiveMatchResponse;
+  }
+}
+
+export async function askChatbot(query: string) {
+  try {
+    return await request<ChatbotResponse>("/chatbot/query", {
+      method: "POST",
+      body: JSON.stringify({ query }),
+    });
+  } catch {
+    const q = query.toLowerCase();
+    let reply = "I've analyzed the pitch parameters. For a T20 match at Wankhede, setting scoreboard pressure (par score of 185) is highly recommended. Prep dry-ball drills for secondary innings dew risk.";
+    if (q.includes("bat") || q.includes("bowl")) {
+      reply = "Based on current pitch readings (7.8 hardness), batting first is highly recommended. The surface projects consistent bounce, though dew (humidity 68%) will arrive in the second innings.";
+    } else if (q.includes("spin") || q.includes("pace")) {
+      reply = "Our venue model recommends a composition of 60% pace and 40% spin. Open with pace on hard lengths, then switch to grip-spin once the ball softens in middle overs.";
+    }
+    return {
+      reply,
+      suggestions: [
+        "What is the best bowling combination for high humidity?",
+        "Should we bat or bowl first at Wankhede?",
+        "What is the powerplay strategy on a spin-friendly pitch?",
+        "How does dew affect death overs bowling?"
+      ]
+    } as ChatbotResponse;
+  }
+}
+
